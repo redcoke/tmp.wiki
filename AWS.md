@@ -6,6 +6,38 @@
 - link  
 http://aws.typepad.com/aws_japan/2014/11/new-aws-tools-for-code-management-and-deployment.html
 
+### AWS CodePipeline
+
+- 【AWS発表】AWS CodePipelineが利用可能に  
+http://aws.typepad.com/aws_japan/2015/07/now-available-aws-codepipeline.html
+
+- CodePipelineはソフトウェアの継続的デリバリーサービスです。皆さんのソフトウェアをリリースするために必要なステップをモデル化し可視化し自動化することができます。コードがチェックインからビルドされテストされ、そしてデプロイされるまでの全てのステップを定義し完全にカスタマイズすることができます。
+
+- コードを変更して新しいバージョンを(今回は)S3にアップロードすると、CodePipelineはその変更を検出し自動的にパイプラインを走らせます。
+
+- パイプラインの編集も可能です。既存のステージを変更したり、新しいステージを最後に追加したりパイプラインの途中に挿入することができます
+
+#### CodePipeline連携
+
+- ソース管理
+    - Amazon Simple Storage Service (S3) - S3バケットからの変更をリリースのソースとしてパイプラインに接続
+    - GitHub - パブリック又はプライベートなレポジトリからの変更をリリースのソースとして接続
+
+- ビルド&継続的インテグレーション
+    - Jenkins - クラウドやオンプレミスでホストされているJenkinsサーバ上でビルドを実行
+    - CloudBees - CloudBeesのJenkinsプラットフォーム上でビルドとテストのCIを実行
+
+- テスト
+    - Apica - Apicaの負荷試験サービスで、高負荷な負荷試験を実行
+    - BlazeMeter - BlazeMeterのサービスで、高負荷な負荷試験を実行
+    - Ghost Inspector - Ghost Inspectorのサービスで、UIの自動化テストを実行
+    - Runscope - Runscopeのサービスで、APIのテストを実行
+
+- デプロイ
+    - AWS CodeDeploy - Amazon Elastic Compute Cloud (EC2)やその他のサーバにCodeDeployを使ってデプロイ
+    - AWS Elastic Beanstalk - Elastic Beanstalkのアプリケーションコンテナにデプロイ
+    - Xebia Labs - XLデプロイで宣言的に自動化され事前に作られた計画通りにデプロイ
+
 ### AWS CLI(Command Line Interface)
 
 - link  
