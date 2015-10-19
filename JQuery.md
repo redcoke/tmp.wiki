@@ -58,25 +58,29 @@ $(
 ```
 
 
-### JSONサンプル
+### JSON文字列を扱うサンプル
 
 ```
 <html>
 <head>
-<script type="text/javascript" src="jquery-1.9.1.min.js"></script>
-<script type="text/javascript">
-$(function(){
-    var data = [
-            {"id": "01","name": "yamada"},
-            {"id": "02","name": "satoh"},
+<meta charset="UTF-8" />
+<script src="jquery-1.9.1.min.js"></script>
+<script>
+$(function() {
+    var result = [
+        {"id":"01","date":"2015/10/19 10:00"},
+        {"id":"02","date":"2015/10/19 11:00"}
     ];
-    for(var i in data){
-    	$("body").text($("body").text() + " " +  data[i].name);
+    for(var i in result){
+        $("#hoge").append("<tr><td>" + result[i].id + "</td><td>" + result[i].date + "</td></tr>");
     }
 });
 </script>
 </head>
 <body>
+  <table border="1" id="hoge">
+    <tr><th>ID</th><th>DATE</th></tr>
+  </table>
 </body>
 </html>
 ```
