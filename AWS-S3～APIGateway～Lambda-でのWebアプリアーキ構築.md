@@ -1,3 +1,5 @@
+AWS アーキサンプル
+
 
 ### DynamoDB
 - テーブルの作成（CreateTable）
@@ -145,6 +147,9 @@ index.html
 $( function() {
     $.getJSON("https://xxxxxx.execute-api.us-west-2.amazonaws.com/prod/hogeFunction", function(data) {
         items = data.Items;
+        items.sort(function(v1,v2){
+            return (v1.id > v2.id ? 1 : -1) ;
+        });
         for(var i in items){
             $("#hoge").append("<tr><td>" + items[i].id + "</td><td>" + items[i].value + "</td></tr>");
         }
