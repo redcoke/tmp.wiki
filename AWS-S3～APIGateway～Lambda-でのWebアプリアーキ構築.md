@@ -1,4 +1,21 @@
-AWS アーキサンプル
+
+### DynamoDB
+- テーブルの作成（CreateTable）
+- Primary Key
+    - Table Name : **hogeDB**
+    - Primary Key Type : **Hash**
+    - Hash Attribute Name : **Id**
+- Add indexes(Optional)
+    - スキップ
+- Provisioned Throughput Capacity
+    - Read Throughput: 1
+    - Wright Throughput: 1
+- Throughput Alarms (Optional)
+    - チェックボックスをOFFにしてスキップ
+- Summary(Review)
+    - create
+
+
 
 ### Lambda
 
@@ -9,8 +26,17 @@ AWS アーキサンプル
 - Lambda function code で以下を設定
 
 ```
+console.log('Loading function');
+
+var doc = require('dynamodb-doc');
+var dynamo = new doc.DynamoDB();
+
 exports.handler = function(event, context) {
-    context.succeed({"id":"01","date":"2015/01/01/00:00:00"});
+    var scanParams = {
+      "TableName": "hogeDB",
+      "Select": "ALL_ATTRIBUTES"
+    };
+    dynamo.scan(scanParams, context.done);
 };
 ```
 
@@ -35,9 +61,32 @@ exports.handler = function(event, context) {
 - Next を押す
 - Create Function を押す
 
+### APIGateway - Lambda動作確認
+DynamoDBにデータを突っ込む
+```
+ { "id": 2, "value": "fuga" }, { "value": "hoge", "id": 1 }
+```
+
+※自分は突っ込む方法として、Lambda関数を一時的に下記に書き換えて ** Save and Test ** で実行した
+
+```javascript
+console.log('Loading function');
+
+var doc = require('dynamodb-doc');
+var dynamo = new doc.DynamoDB();
+
+exports.handler = function(event, context) {
+    var params = {
+        TableName: "hogeDB",
+        Item: {id: 1, value: "hoge"}
+    };
+    dynamo.putItem(params, context.done)
+};
+```
+
 - API EndPointURL に表示 されたURL をブラウザからアクセスし、下記が表示されるのを確認
 ```
- {"id":"01","date":"2015/01/01/00:00:00"} 
+ {"id":"1","value":"hoge"} 
 ```
 
 ### API Gateway CORS 対応
@@ -84,7 +133,7 @@ http://dev.classmethod.jp/cloud/aws/amazon-api-gateway-cors/
     - index.html（中身は下記参照）
     - jquery-1.9.1.min.js
 - アップロードしたファイルのアクセス許可をEveryOne 読み込みOKにする
-- index.html にブラウザからアクセス
+
 
 index.html
 ```html
@@ -94,7 +143,7 @@ index.html
 <script src="jquery-1.9.1.min.js"></script>
 <script>
 $( function() {
-    $.getJSON("https://*******.amazonaws.com/prod/hogeFunction", function(data){
+    $.getJSON("https://xxxxxxxxxxx.amazonaws.com/prod/hogeFunction", function(data){
         for(var i in data){
             $("#hoge").append("<tr><td>" + data[i].id + "</td><td>" + data[i].date + "</td></tr>");
         }
@@ -109,3 +158,18 @@ $( function() {
 </body>
 </html>
 ```
+
+xxxxxxxxxxx の部分は、APIGatewayのEndPointURL に置き換えて。
+
+### 動作確認
+
+S3にUPした ** index.html ** にブラウザからアクセス
+
+| id | value |
+|--|--|
+|1|hoge|
+|2|fuga|
+
+のように表示されればOKです。
+
+
