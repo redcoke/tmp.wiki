@@ -166,9 +166,9 @@ xxxxxxxxxxx の部分は、APIGatewayのEndPointURL に置き換えて。
 S3にUPした **index.html** にブラウザからアクセス
 
 | id | value |
-|--|--|
-|1|hoge|
-|2|fuga|
+| ---- | ---- |
+| 1 | hoge |
+|2 | fuga |
 
 のように表示されればOKです。
 
