@@ -5,6 +5,11 @@ wget https://opscode-omnibus-packages.s3.amazonaws.com/el/6/x86_64/chefdk-0.9.0-
 rpm -ivh chefdk-0.9.0-1.el6.x86_64.rpm
 ```
 
+### get template
+```
+git clone http://guthub.com/opscode/chef-repo.git
+```
+
 ### knife config
 ```
 knife configure
@@ -50,6 +55,8 @@ vi cookbooks/hello/recipes/default.rb
 # All rights reserved - Do Not Redistribute
 #
 log "Hello, Chef!"
+chef-solo -c solo.rb -j ./localhost.json
+
 ```
 
 ### localhost.json
@@ -62,8 +69,9 @@ vi localhost.json
 }
 ```
 
-### vi solo.rb
+### solo.rb
 ```
+vi solo.rb
 file_cache_path "/tmp/chef-solo"
 cookbook_path ["/root/chef-repo/cookbooks"]
 ```
@@ -74,13 +82,15 @@ chef-solo -c solo.rb -j ./localhost.json
 
 Starting Chef Client, version 12.5.1
 Compiling Cookbooks...
-Converging 1 resources
+Converging 2 resources
 Recipe: hello::default
   * log[Hello, Chef!] action write
-
+  
+  * yum_package[httpd] action install
+    - install version 2.2.15-47.el6.centos of package httpd
 
 Running handlers:
 Running handlers complete
-Chef Client finished, 1/1 resources updated in 02 seconds
+Chef Client finished, 2/2 resources updated in 11 seconds
 
 ```
