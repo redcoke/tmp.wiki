@@ -61,7 +61,7 @@ chef-solo -c solo.rb -j ./localhost.json
 
 ### localhost.json
 vi localhost.json
-```
+``` json
 {
         "run_list" : [
                 "recipe[hello]"
