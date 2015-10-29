@@ -43,7 +43,7 @@ knife cookbook create hello -o cookbooks
 ```
 
 ### edit recipies
-```
+``` ruby
 vi cookbooks/hello/recipes/default.rb
 
 #
@@ -70,7 +70,7 @@ vi localhost.json
 ```
 
 ### solo.rb
-```
+``` ruby
 vi solo.rb
 file_cache_path "/tmp/chef-solo"
 cookbook_path ["/root/chef-repo/cookbooks"]
@@ -94,3 +94,75 @@ Running handlers complete
 Chef Client finished, 2/2 resources updated in 11 seconds
 
 ```
+
+default.rb にちょこっと追記してみた
+
+``` ruby
+%w{mysql mysql-server}.each do |pkg|
+  package pkg do
+    action :install
+  end
+end
+
+service "mysqld" do
+  action [ :enable, :start ]
+end
+
+execute "set root password" do
+  command "mysqladmin -u root password root"
+  only_if "mysql -u root -e 'show databases;'"
+end
+```
+
+結果
+```
+[root@localhost chef-repo]# chef-solo -c solo.rb -j ./localhost.json
+Starting Chef Client, version 12.5.1
+Compiling Cookbooks...
+Converging 6 resources
+Recipe: hello::default
+  * log[Hello, Chef!] action write
+  
+  * yum_package[httpd] action install (up to date)
+  * yum_package[mysql] action install
+    - install version 5.1.73-5.el6_6 of package mysql
+  * yum_package[mysql-server] action install
+    - install version 5.1.73-5.el6_6 of package mysql-server
+  * service[mysqld] action enable
+    - enable service service[mysqld]
+  * service[mysqld] action start
+    - start service service[mysqld]
+  * execute[set root password] action run
+    - execute mysqladmin -u root password root
+
+Running handlers:
+Running handlers complete
+Chef Client finished, 6/7 resources updated in 22 seconds
+[root@localhost chef-repo]# mysql -u root -proot
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 4
+Server version: 5.1.73 Source distribution
+
+Copyright (c) 2000, 2013, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| test               |
++--------------------+
+3 rows in set (0.00 sec)
+
+mysql> quit
+Bye
+
+```
+すげー、超簡単に入った。
