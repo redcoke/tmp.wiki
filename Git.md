@@ -7,7 +7,7 @@
 ## command
 
 ### git config
-    git config --global user.name redcoke
+    git config --global user.name hoge
     git config --global user.email hoge@example.com
 
     git config --list
