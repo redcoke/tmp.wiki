@@ -47,6 +47,9 @@
 
     $ git add newText.md
 
+間違えてaddしたものを消す
+
+    $ git rm --cached -f foo.
 ### git commit
 
     $ git commit README.md 
@@ -149,4 +152,3 @@
     show       Show various types of objects
     status     Show the working tree status
     tag        Create, list, delete or verify a tag object signed with GPG
-
